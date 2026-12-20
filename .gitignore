@@ -3,3 +3,6 @@ dist/
 .DS_Store
 .env
 .env.local
+data/
+test-results/
+playwright-report/

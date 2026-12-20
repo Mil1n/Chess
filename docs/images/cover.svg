@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="270" viewBox="0 0 1200 270" role="img" aria-labelledby="name">
+  <title id="name">Chess Prime — шахматы с разбором и задачами из ваших партий</title>
+  <defs>
+    <linearGradient id="night" x2="1" y2=".3">
+      <stop stop-color="#10141c"/>
+      <stop offset=".64" stop-color="#182631"/>
+      <stop offset="1" stop-color="#184341"/>
+    </linearGradient>
+    <pattern id="board" width="122" height="122" patternUnits="userSpaceOnUse" patternTransform="rotate(-16)">
+      <path d="M0 0h61v61H0zm61 61h61v61H61z" fill="#75ebbf"/>
+    </pattern>
+    <linearGradient id="fade">
+      <stop offset=".36" stop-color="white" stop-opacity="0"/>
+      <stop offset="1" stop-color="white" stop-opacity=".10"/>
+    </linearGradient>
+    <mask id="vignette"><rect width="1200" height="270" fill="url(#fade)"/></mask>
+    <linearGradient id="mint" x1="0" x2=".8" y1="0" y2=".9">
+      <stop stop-color="#c1ffea"/>
+      <stop offset="1" stop-color="#53dcaa"/>
+    </linearGradient>
+    <clipPath id="frame"><rect width="1200" height="270" rx="24"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="1200" height="270" fill="url(#night)"/>
+    <rect width="1200" height="270" fill="url(#board)" mask="url(#vignette)"/>
+    <g fill="none" stroke="#76e7c4" opacity=".23">
+      <circle cx="960" cy="135" r="127"/>
+      <circle cx="960" cy="135" r="169"/>
+      <circle cx="960" cy="135" r="214"/>
+    </g>
+    <g transform="translate(857 31) scale(4.3)">
+      <path fill="url(#mint)" d="M5 43l9-10c7-6 13-7 12-15-2 6-7 6-11 8l-3 4-9-5 3-6L17 7l-1-6 9 5C39 6 46 20 40 33l-4 7H22l11-14c-6 6-14 8-18 17z"/>
+      <path fill="#183238" d="M12 18l7-5-2 5zm14-9q16 5 10 20Q37 15 26 9"/>
+      <path fill="#58e1ae" d="M20 40h18l3 5H16z"/>
+    </g>
+    <path d="M1103 45l3 12 12 3-12 3-3 12-3-12-12-3 12-3zM802 181l2 9 9 2-9 2-2 9-2-9-9-2 9-2z" fill="#83e9c2"/>
+    <g font-family="DejaVu Sans, Arial, sans-serif">
+      <text x="64" y="58" fill="#7ae5ba" font-size="16" font-weight="700" letter-spacing="3.3">ШАХМАТЫ  /  ВЕРСИЯ 1.0</text>
+      <text x="58" y="152" font-size="86" font-weight="bold" letter-spacing="-5" fill="#f3f6f9">Chess<tspan fill="#68e2b2">Prime</tspan></text>
+      <text x="65" y="212" fill="#d2dfeb" font-size="26">Тренируйтесь на позициях из своих партий.</text>
+    </g>
+  </g>
+</svg>
