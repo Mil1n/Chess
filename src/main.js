@@ -559,6 +559,15 @@ function importText(input) {
   adjudicate(game, board);
   review(game);
 }
+function downloadNotation(text, extension) {
+  const url = URL.createObjectURL(new Blob([text + '\n'], { type: 'text/plain;charset=utf-8' }));
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'ChessPrime-' + new Date().toISOString().slice(0, 10) + '.' + extension;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+  toast('Файл готов');
+}
 async function clipboard(text) {
   try {
     await navigator.clipboard.writeText(text);
@@ -749,6 +758,10 @@ function action(name, v) {
       return clipboard(s.board.fen());
     case 'pgn':
       return clipboard(pgn(s.game));
+    case 'download-pgn':
+      return downloadNotation(pgn(s.game), 'pgn');
+    case 'download-fen':
+      return downloadNotation(s.board.fen(), 'fen');
     case 'review':
       return reviewLatest();
     case 'seek':
@@ -843,7 +856,19 @@ document.addEventListener('input', (e) => {
     scrub(+e.target.value);
   }
 });
-document.addEventListener('change', (e) => {
+document.addEventListener('change', async (e) => {
+  if (e.target.id === 'import-file') {
+    const field = e.target, file = field.files?.[0];
+    if (!file) return;
+    if (file.size > 100000) { field.value = ''; return toast('Файл слишком большой'); }
+    const input = field.form.querySelector('textarea[name=text]');
+    try {
+      const content = await file.text();
+      if (content.length > 25000 || content.includes('\0')) throw Error('Размер');
+      if (input.isConnected && field.files?.[0] === file) input.value = content;
+    } catch { toast('Не удалось прочитать файл PGN или FEN'); }
+    return;
+  }
   if (e.target.id !== 'timeline') return;
   s.review.scrubbing = false;
   seek(+e.target.value);

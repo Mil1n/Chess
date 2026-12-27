@@ -194,6 +194,8 @@ const exportsPanel = () =>
   '<div class="buttons">' +
   btn('pgn', icon('Copy', 15) + 'PGN', 'secondary') +
   btn('fen', icon('Copy', 15) + 'FEN', 'secondary') +
+  btn('download-pgn', '↓ PGN', 'secondary') +
+  btn('download-fen', '↓ FEN', 'secondary') +
   '</div>';
 function playPanel(s) {
   const { game: g, board } = s;

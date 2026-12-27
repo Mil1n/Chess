@@ -284,6 +284,7 @@ export function importDialog() {
     'import',
     'Загрузка позиции',
     `<form data-form="import"><label>FEN или PGN<textarea name="text" required maxlength="25000" rows="5" placeholder="Вставьте позицию или партию"></textarea></label>
+ <label>Или загрузите файл PGN/FEN<input id="import-file" type="file" accept=".pgn,.fen,.txt,text/plain"></label>
  <button class="primary wide">Открыть на доске</button></form>`,
   );
 }
