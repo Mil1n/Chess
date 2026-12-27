@@ -135,6 +135,8 @@ npm run test:e2e
 
 ## Компоненты и лицензии
 
+Самостоятельные авторские компоненты приложения распространяются на условиях [лицензии Mil1n](LICENSE). Условия GPLv3 для Stockfish и других материалов, на которые она распространяется, сохраняются без дополнительных ограничений.
+
 Сборка использует [chess.js](https://github.com/jhlywa/chess.js) для правил, [ws](https://github.com/websockets/ws) для WebSocket, [Lucide](https://lucide.dev/) для иконок и [Manrope](https://github.com/sharanda/manrope) для интерфейса.
 
 Движок [Stockfish.js 19.0.2](https://github.com/nmrugg/stockfish.js/tree/v19.0.2) распространяется по GPLv3. В браузер отправляется однопоточная сборка Lite. [Исходники этой версии](https://github.com/nmrugg/stockfish.js/archive/refs/tags/v19.0.2.tar.gz) · [Лицензия](https://github.com/nmrugg/stockfish.js/blob/v19.0.2/Copying.txt). При публикации сборки сохраните уведомления о лицензиях и обеспечьте доступ к соответствующим исходникам.
