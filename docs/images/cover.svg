@@ -35,9 +35,9 @@
     </g>
     <path d="M1103 45l3 12 12 3-12 3-3 12-3-12-12-3 12-3zM802 181l2 9 9 2-9 2-2 9-2-9-9-2 9-2z" fill="#83e9c2"/>
     <g font-family="DejaVu Sans, Arial, sans-serif">
-      <text x="64" y="58" fill="#7ae5ba" font-size="16" font-weight="700" letter-spacing="3.3">ШАХМАТЫ  /  ВЕРСИЯ 1.0</text>
+      <text x="64" y="58" fill="#7ae5ba" font-size="16" font-weight="700" letter-spacing="3.3">ШАХМАТЫ  /  GRANDMASTER ACADEMY</text>
       <text x="58" y="152" font-size="86" font-weight="bold" letter-spacing="-5" fill="#f3f6f9">Chess<tspan fill="#68e2b2">Prime</tspan></text>
-      <text x="65" y="212" fill="#d2dfeb" font-size="26">Тренируйтесь на позициях из своих партий.</text>
+      <text x="65" y="212" fill="#d2dfeb" font-size="26">Играйте, анализируйте, совершенствуйтесь.</text>
     </g>
   </g>
 </svg>
