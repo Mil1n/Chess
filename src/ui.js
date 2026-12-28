@@ -162,13 +162,18 @@ export function toast(message) {
     document.body.append(box);
   }, 3500);
 }
+let dialogCleanup;
+export function registerDialogCleanup(cleanup) { dialogCleanup = typeof cleanup === "function" ? cleanup : undefined; }
+function disposeDialog() {const cleanup=dialogCleanup;dialogCleanup=undefined;if(cleanup){try{cleanup();}catch{}}}
 export function closeModal() {
+  disposeDialog();
   const modal = $('#modal');
   if ($('#toast')) document.body.append($('#toast'));
   modal.close();
   modal.dataset.name = '';
 }
 export function dialog(name, title, body) {
+  disposeDialog();
   const modal = $('#modal');
   if ($('#toast')) document.body.append($('#toast'));
   modal.dataset.name = name;
@@ -190,7 +195,7 @@ export function navigation(s) {
   $('#sidebar').innerHTML = `
  <div class="brand">${brand}</div>
  <nav>
- ${nav('home', 'Играть', 'Gamepad2')}${nav('puzzles', 'Задачи', 'Puzzle')}${nav('review', 'Анализ', 'ChartNoAxesCombined')}${nav('history', 'История', 'History')}
+ ${nav('home', 'Играть', 'Gamepad2')}${nav('grandmaster', 'Академия', 'Target')}${nav('puzzles', 'Задачи', 'Puzzle')}${nav('review', 'Анализ', 'ChartNoAxesCombined')}${nav('history', 'История', 'History')}
  <div class="group-label">Сообщество</div>
  ${nav('tournaments', 'Турниры', 'Trophy')}${nav('clubs', 'Клубы', 'UsersRound')}${nav('leaders', 'Рейтинг', 'Medal')}
  </nav>

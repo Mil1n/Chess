@@ -1,0 +1,22 @@
+.rep-root,.rep-card,.rep-add{display:grid;gap:12px;min-width:0}
+.rep-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px;align-items:start}
+.rep-card{border:1px solid var(--line,#ffffff25);background:var(--panel,#1a202b);border-radius:14px;padding:12px;min-width:0}
+.rep-root h2,.rep-root h3,.rep-root p{margin:0;overflow-wrap:anywhere}
+.rep-note{font-size:12px;color:var(--muted,#9ba7b8);overflow-wrap:anywhere}
+.rep-status{padding:10px;border-radius:8px;background:var(--panel2,#222b38);color:var(--ink,#f2f5f8)}
+.rep-actions,.rep-form{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rep-root button.rep-btn,.rep-root button.rep-primary,.rep-root button.rep-choice,.rep-root button.rep-node{min-height:36px;border-radius:8px;border:1px solid var(--line,#ffffff25);padding:7px 10px;background:var(--panel2,#222b38);color:var(--ink,#f2f5f8);text-align:left;overflow-wrap:anywhere;white-space:normal}
+.rep-root button.rep-primary,.rep-root button[aria-pressed=true]{border-color:var(--green,#68e2b2);color:var(--green,#68e2b2)}
+.rep-root button.rep-choice{display:grid;justify-content:stretch;gap:4px;width:100%;text-align:left}
+.rep-root input,.rep-root textarea{font:inherit;width:100%;min-width:0;border:1px solid var(--line,#ffffff25);border-radius:8px;background:var(--deep,#0f151e);color:var(--ink,#f2f5f8);padding:8px;resize:vertical}
+.rep-form input{flex:1 1 160px}
+.rep-board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));aspect-ratio:1;max-width:440px;width:100%;margin-inline:auto;border-radius:8px;overflow:hidden}
+.rep-square{position:relative;display:grid;place-items:center;aspect-ratio:1;min-width:0;min-height:0;font:clamp(15px,5.6vw,34px)/1 system-ui,sans-serif;color:#131b23;padding:0;border-radius:0;text-shadow:0 0 1px #fff}
+.rep-light{background:var(--light,#dee8f1)}.rep-dark{background:var(--dark,#6689ab)}
+.rep-square.rep-selected{outline:3px solid #ffcf52;outline-offset:-3px}
+.rep-coordinate{position:absolute;left:2px;bottom:2px;font:9px/1 monospace;color:#131b23}
+.rep-tree{max-height:300px;overflow:auto;min-width:0;max-width:100%;border:1px solid var(--line,#ffffff25);border-radius:8px;padding:8px}
+.rep-branch{list-style:none;padding-inline-start:8px;margin:2px 0;min-width:max-content;border-left:1px solid var(--line,#ffffff25)}
+.rep-branch>li{padding-block:3px}
+.rep-root button.rep-node{min-height:28px;padding:4px 8px;font-size:12px}
+@media(max-width:680px){.rep-layout{grid-template-columns:minmax(0,1fr)}.rep-square{font-size:clamp(18px,7vw,34px)}}

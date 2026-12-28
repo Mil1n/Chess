@@ -22,6 +22,7 @@ import { account, link } from './network.js';
 import { lineup, panel, botPlayer } from './panels.js';
 import * as dialogs from './dialogs.js';
 import * as store from './storage.js';
+import { showGrandmaster } from './academy/hub.js';
 import {
   $,
   btn,
@@ -435,6 +436,7 @@ function receive(msg) {
       s.user = msg.user;
       s.connected = true;
       if (changed) {
+        if ($('#modal').dataset.name === 'grandmaster') closeModal();
         s.history = store.localHistory(s.user);
         s.progress = store.loadProgress(s.user);
         send('archive');
@@ -673,6 +675,7 @@ function rematch() {
   beginLocal(null, s.game.start, s.game.mode, s.game.mode === 'local' ? 'w' : opposite(s.color));
 }
 const requiresIdle = new Set([
+  'grandmaster',
   'daily',
   'academy',
   'puzzles',
@@ -797,6 +800,8 @@ function action(name, v) {
       return puzzle(puzzles[dailyIndex(puzzles.length)], { daily: true });
     case 'duel':
       return networkStart('duel');
+    case 'grandmaster':
+      return showGrandmaster(s, { canUse: ()=> !locked(), close: closeModal, openPosition: (fen) => {if(locked()) return toast('Сначала завершите текущую игру или поиск.');try{importText(parsePosition(String(fen)).fen());}catch{toast('Не удалось открыть позицию.');}} },v);
     case 'academy':
       return startAcademy(v);
     case 'nextAcademy':

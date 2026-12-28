@@ -214,6 +214,7 @@ function playPanel(s) {
  ${
    ended
      ? `${primary('review', 'Разобрать партию', 'ChartNoAxesCombined')}
+ ${row('grandmaster','Расширенный анализ','ChartNoAxesCombined','analysis')}
  ${g.eventId ? '' : btn('rematch', icon('RefreshCw') + (s.rematch === g.id ? 'Принять реванш' : 'Реванш'), 'secondary wide')}
  ${btn('home', 'Новая партия', 'secondary wide')}`
      : `<div class="buttons">${btn('draw', icon('Handshake') + (rivalOffer ? 'Принять' : g.offer ? 'Предложено' : 'Ничья'), 'secondary', '', g.offer && !rivalOffer ? 'disabled' : '')}
@@ -245,7 +246,7 @@ function reviewPanel(s) {
  ${error ? btn('review', 'Повторить анализ', 'secondary wide') : ''}
  ${index !== undefined ? primary('retry', 'Исправить · ' + moves[index].before.split(' ')[5] + (moves[index].color === 'w' ? '. ' : '… ') + moves[index].san, 'Target', index) : ''}
  ${btn('practice', 'Сыграть с этой позиции', 'secondary wide', '', s.board.isGameOver() ? 'disabled' : '')}
- ${exportsPanel()}${row('import', 'Загрузить FEN или PGN', 'Clipboard')}${row('home', 'Новая партия', 'Swords')}
+ ${exportsPanel()}${row('grandmaster','Grandmaster Academy','Target','analysis')}${row('import', 'Загрузить FEN или PGN', 'Clipboard')}${row('home', 'Новая партия', 'Swords')}
  </div>`;
 }
 function puzzlePanel(s) {

@@ -37,7 +37,7 @@ export function history(s) {
     'История партий',
     (cards.join('') || '<p>Здесь появятся завершённые партии.</p>') +
       (s.more ? btn('more', 'Показать ещё', 'secondary wide') : '') +
-      row('import', 'Загрузить FEN или PGN', 'Clipboard'),
+      row('import', 'Загрузить FEN или PGN', 'Clipboard') + row('grandmaster','Расширенный разбор','ChartNoAxesCombined','analysis'),
   );
 }
 export function puzzleMenu(s) {
@@ -51,6 +51,7 @@ export function puzzleMenu(s) {
       'CalendarDays',
     ) +
       row('random', 'Мат в один ход', 'Puzzle') +
+      row('grandmaster', 'Grandmaster Academy', 'Target', 'endgames') +
       '<h3>Академия</h3>' + Object.entries(courses).map(([id,label])=>row('academy',label+(s.progress.academy?.[id]?' · пройдено':''),'Target',id)).join('') +
       row('duel', 'Дуэль · три задачи на скорость', 'Swords') +
       '<h3>Мои ошибки</h3>' +
@@ -153,7 +154,8 @@ export function profile(s) {
  ${metric('Исправлено ошибок', corrected + ' / ' + mistakes.length)}
  <p>${count > 2 && castle / count < 0.4 ? 'Вы редко рокируете. Проверяйте безопасность короля до начала атаки.' : moves > 10 && takes / moves > 0.3 ? 'Вы часто размениваете фигуры. Перед взятием сравнивайте получающиеся эндшпили.' : 'Сыграйте и разберите больше партий, чтобы увидеть свои привычки.'}</p>
  <h3>Достижения</h3>${achievements.map(([ok, label]) => '<span class="badge ' + (ok ? 'earned' : '') + '">' + icon(ok ? 'Medal' : 'Star', 15) + label + '</span>').join('')}
- <p>Портрет и опыт учитывают загруженные партии и задания этого браузера.</p>`,
+ <p>Портрет и опыт учитывают загруженные партии и задания этого браузера.</p>
+ ${row('grandmaster','Расширенная статистика','ChartNoAxesCombined','profile')}`,
   );
 }
 export function settings(s) {

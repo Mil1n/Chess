@@ -1,0 +1,6 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createStudy,playNode,validateStudy,parseStudy,legalFen} from '../src/academy/lab.js';
+test('branches independent and legal',()=>{let s=createStudy();s=playNode(s,0,'e4');s=playNode(s,1,'e5');s=playNode(s,0,'d4');assert.equal(s.nodes.length,4);assert.equal(s.nodes[3].parent,0);assert.equal(playNode(s,0,'e4').nodes.length,4);assert.throws(()=>playNode(s,0,'e5'));});
+test('notes marks and arrows round trip',()=>{const s=playNode(createStudy(),0,'e4');s.nodes[1].note='<script>note</script>';s.nodes[1].marks=[{sq:'e4',color:'green'}];s.nodes[1].arrows=[{from:'e2',to:'e4',color:'blue'}];assert.deepEqual(parseStudy(JSON.stringify(s)),s);});
+test('rejects invalid FEN, invalid parent, forged SAN and annotation',()=>{assert.throws(()=>legalFen('8/8/8/8/8/8/8/8 w - - 0 1'));assert.throws(()=>legalFen('8/8/8/8/8/8/4k3/4K3 w - - 0 1'));const s=playNode(createStudy(),0,'e4');for(const override of [{parent:1},{san:'e5'},{fen:s.nodes[0].fen},{marks:[{sq:'e9',color:'green'}]},{arrows:[{from:'a1',to:'a1',color:'blue'}]}]){const c=structuredClone(s);Object.assign(c.nodes[1],override);assert.throws(()=>validateStudy(c));}assert.throws(()=>parseStudy('x'.repeat(900001)));});
