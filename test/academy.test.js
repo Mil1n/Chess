@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';import { Chess } from 'chess.js';import {courses,academyCourse,moveFeedback} from '../shared/academy.js';
+test('each academy course is playable and solutions are actual mates',()=>{ for(const id of Object.keys(courses)){const lessons=academyCourse(id);assert.ok(lessons.length>=3);for(const l of lessons){const game=new Chess(l.fen);game.move(l.solution);assert.equal(game.isCheckmate(),true);}}});
+test('incorrect nonchecking move has targeted feedback',()=>{const b=new Chess();b.move('e4');assert.match(moveFeedback(b),/не под шахом/);});

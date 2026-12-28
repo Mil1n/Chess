@@ -1,6 +1,7 @@
 import { opposite, modes, result, replay } from '../shared/game.js';
 import { avatar } from './pieces.js';
 import { bots } from './engine.js';
+import { courses } from '../shared/academy.js';
 import { btn, icon, primary, row, playerName, dateKey, gameColor, escapeHTML, dialog } from './ui.js';
 
 export function history(s) {
@@ -50,6 +51,7 @@ export function puzzleMenu(s) {
       'CalendarDays',
     ) +
       row('random', 'Мат в один ход', 'Puzzle') +
+      '<h3>Академия</h3>' + Object.entries(courses).map(([id,label])=>row('academy',label+(s.progress.academy?.[id]?' · пройдено':''),'Target',id)).join('') +
       row('duel', 'Дуэль · три задачи на скорость', 'Swords') +
       '<h3>Мои ошибки</h3>' +
       (mine.length

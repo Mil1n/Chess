@@ -268,9 +268,11 @@ function puzzlePanel(s) {
     );
   return `<div class="card play-panel"><small class="eyebrow">${d ? 'Дуэль' : p.personal ? 'Из вашей партии' : p.daily ? 'Задача дня' : 'Тренировка'}</small>
  <h2>${p.solved ? 'Решено!' : p.personal ? 'Найдите лучший ход' : 'Мат в один ход'}</h2>
+ ${p.academy ? '<p>Академия · '+escapeHTML(p.academy.title)+' · '+(p.academy.index+1)+'/'+p.academy.lessons.length+' · ошибок '+p.academy.mistakes+' · подсказок '+p.academy.hints+'</p>' : ''}
+ ${p.feedback ? '<p role="status">'+escapeHTML(p.feedback)+'</p>' : ''}
  ${d ? '<div class="scoreline">' + d.own + ' – ' + d.rival + ' · <span id="duel-clock"></span></div>' : ''}
  <p>${p.solved ? 'Верно · ' + s.board.history().at(-1) : 'Ход ' + (p.turn === 'w' ? 'белых' : 'чёрных')}</p>
- ${d ? '' : p.solved ? primary('nextPuzzle', 'Следующая задача', 'ChevronRight') : btn('hint', icon('Lightbulb') + 'Подсказка', 'secondary wide')}
+ ${d ? '' : p.solved ? (p.academy ? primary('nextAcademy',p.academy.index+1===p.academy.lessons.length?'Курс завершён · к задачам':'Следующий урок','ChevronRight') : primary('nextPuzzle', 'Следующая задача', 'ChevronRight')) : btn('hint', icon('Lightbulb') + 'Подсказка', 'secondary wide')}
  ${p.personal && s.review ? row('backReview', 'Вернуться к разбору', 'History') : ''}
  ${d ? '' : row('puzzles', 'Все задачи', 'Puzzle') + row('home', 'Новая партия', 'Swords')}
  </div>`;

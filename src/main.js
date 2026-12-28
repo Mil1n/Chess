@@ -14,6 +14,7 @@ import {
   replay,
 } from '../shared/game.js';
 import { puzzles } from '../shared/puzzles.js';
+import { academyCourse, courses, moveFeedback } from '../shared/academy.js';
 import { piece } from './pieces.js';
 import { animateMove, drawBoard, evaluation } from './board.js';
 import { Engine, chooseMove, mistake, repertoire } from './engine.js';
@@ -351,17 +352,33 @@ function randomPuzzle() {
   const list = fresh.length ? fresh : puzzles;
   puzzle(list[Math.floor(Math.random() * list.length)]);
 }
+function startAcademy(id) {
+ const lessons=academyCourse(id);
+ if(!lessons.length)return toast('Курс недоступен');
+ const course={id,title:courses[id],lessons,index:0,mistakes:0,hints:0};
+ puzzle(lessons[0].fen,{academy:course,errors:0});
+}
+function nextAcademy() {
+ const a=s.puzzle.academy;
+ if(!a||!s.puzzle.solved)return;
+ if(a.index+1>=a.lessons.length)return dialogs.puzzleMenu(s);
+ a.index++;
+ puzzle(a.lessons[a.index].fen,{academy:a,errors:0});
+}
 function solve(uci) {
   const p = s.puzzle;
   if (s.duel) return send('solve', { id: s.duel.id, move: uci, index: s.duel.own });
   const m = s.board.move(uci);
   if (p.personal ? uci !== p.solution : !s.board.isCheckmate()) {
+    const feedback=p.academy?moveFeedback(s.board):'Попробуйте другой ход';
     s.board.undo();
-    toast('Попробуйте другой ход');
+    if(p.academy){p.errors++;p.academy.mistakes++;p.feedback=feedback;render();}
+    toast(feedback);
     return;
   }
   p.solved = true;
   p.answer = m.lan;
+  if(p.academy){p.feedback='Мат: '+m.san+'. Ответов у соперника нет.';const a=p.academy;if(a.index===a.lessons.length-1){s.progress.academy??={};s.progress.academy[a.id]={date:dateKey(),mistakes:a.mistakes,hints:a.hints};}}
   if (p.personal) {
     const entry = s.progress.mistakes.find((v) => v.fen === p.fen);
     if (entry) entry.done = true;
@@ -372,6 +389,7 @@ function solve(uci) {
   render(m.lan);
 }
 function hint() {
+  if(s.puzzle.academy&&!s.puzzle.hint)s.puzzle.academy.hints++;
   const solution =
     s.puzzle.solution ?? s.board.moves({ verbose: true }).find((m) => m.san.endsWith('#')).lan;
   if (s.puzzle.hint) evaluation(0, solution);
@@ -656,6 +674,7 @@ function rematch() {
 }
 const requiresIdle = new Set([
   'daily',
+  'academy',
   'puzzles',
   'random',
   'duel',
@@ -778,6 +797,10 @@ function action(name, v) {
       return puzzle(puzzles[dailyIndex(puzzles.length)], { daily: true });
     case 'duel':
       return networkStart('duel');
+    case 'academy':
+      return startAcademy(v);
+    case 'nextAcademy':
+      return nextAcademy();
     case 'random':
     case 'nextPuzzle':
       return randomPuzzle();
